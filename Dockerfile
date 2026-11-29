@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Base image pinned by digest (node:22-slim); Dependabot's docker ecosystem bumps tag and digest together.
-FROM node:22-slim@sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee AS build
+FROM node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS build
 WORKDIR /src
 COPY package.json package-lock.json .npmrc tsconfig.json ./
 RUN npm ci
@@ -9,7 +9,7 @@ COPY test ./test
 COPY bin ./bin
 RUN npm run build && npm prune --omit=dev
 
-FROM node:22-slim@sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee
+FROM node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
 LABEL org.opencontainers.image.source="https://github.com/DhruvHarani1/BuildRush" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.description="BuildRush: local-first incremental build and test engine"
